@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="vi" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAVISE NANOTEC – Đại Lý Chính Thức Tại Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy-deepest: #04090f;
+      --navy-deep:    #060e1c;
+      --navy-mid:     #0a1628;
+      --navy-card:    #0d1e38;
+      --navy-border:  #132440;
+      --gold:         #c8a96e;
+      --gold-light:   #e0c488;
+      --gold-dim:     #8a6e3a;
+      --gold-subtle:  rgba(200,169,110,.08);
+      --white:        #f0ede8;
+      --grey-light:   #b8c2d8;
+      --grey-mid:     #5e6e8a;
+      --grey-dark:    #2a3550;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'Barlow', sans-serif;
+      --font-label:   'Barlow Condensed', sans-serif;
+      --ease-out:     cubic-bezier(.22,.61,.36,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--navy-deep);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--navy-deepest); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+    /* ── UTILITY ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .label {
+      font-family: var(--font-label);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .gold-line {
+      display: inline-block;
+      width: 3rem;
+      height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: .75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      color: var(--white);
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 2.2rem;
+      background: var(--gold);
+      color: var(--navy-deepest);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .3s var(--ease-out), transform .3s var(--ease-out);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,.15);
+      transform: translateX(-110%);
+      transition: transform .4s var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-primary:hover::after { transform: translateX(0); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 2.2rem;
+      background: transparent;
+      color: var(--gold);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: .8rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--gold-dim);
+      cursor: pointer;
+      transition: all .3s var(--ease-out);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background: var(--gold-subtle);
+      transform: translateY(-2px);
+    }
+
+    /* ── CANVAS ── */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── LANG SWITCHER ── */
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 1rem;
+    }
+    .lang-btn {
+      font-family: var(--font-label);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      padding: .35rem .7rem;
+      border: 1px solid var(--navy-border);
+      background: transparent;
+      color: var(--grey-mid);
+      cursor: pointer;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-deepest);
+      border-color: var(--gold);
+    }
+    .lang-btn:not(.active):hover {
+      border-color: var(--gold-dim);
+      color: var(--gold);
+    }
+    .lang-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--navy-border);
+    }
+    /* fade transition for lang switch */
+    body.lang-switching * {
+      transition: opacity .18s !important;
+      opacity: .4 !important;
+    }
+
+    /* ── HEADER ── */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      transition: background .4s, padding .4s, backdrop-filter .4s;
+    }
+    #header.scrolled {
+      background: rgba(6,14,28,.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: .8rem 0;
+      border-bottom: 1px solid var(--navy-border);
+    }
+    #header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      gap: .1rem;
+      flex-shrink: 0;
+    }
+    .logo-main {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .logo-main span { color: var(--gold); }
+    .logo-sub {
+      font-family: var(--font-label);
+      font-size: .6rem;
+      letter-spacing: .22em;
+      color: var(--grey-mid);
+      text-transform: uppercase;
+    }
+
+    nav { display: flex; align-items: center; gap: 2rem; }
+    nav a {
+      font-family: var(--font-label);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--grey-light);
+      text-decoration: none;
+      position: relative;
+      transition: color .3s;
+      white-space: nowrap;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -.3rem; left: 0; right: 100%;
+      height: 1px;
+      background: var(--gold);
+      transition: right .3s var(--ease-out);
+    }
+    nav a:hover { color: var(--gold-light); }
+    nav a:hover::after { right: 0; }
+
+    .nav-cta {
+      padding: .55rem 1.4rem;
+      background: var(--gold);
+      color: var(--navy-deepest) !important;
+      font-family: var(--font-label);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .3s, transform .3s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--white);
+      transition: .3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy-deepest);
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,169,110,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,169,110,.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-bg-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(200,169,110,.07) 0%, transparent 70%);
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .hero-decor-ring {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(200,169,110,.1);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-decor-ring::before {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      border: 1px solid rgba(200,169,110,.06);
+      border-radius: 50%;
+    }
+    .hero-decor-ring::after {
+      content: '';
+      position: absolute;
+      inset: 80px;
+      border: 1px solid rgba(200,169,110,.04);
+      border-radius: 50%;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      padding-top: 7rem;
+    }
+    .hero-pretitle {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp .8s var(--ease-out) .3s forwards;
+    }
+    .hero-pretitle-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp .9s var(--ease-out) .5s forwards;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold-light); display: block; }
+    .hero-h1 strong { font-weight: 500; color: var(--white); }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--grey-light);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp .9s var(--ease-out) .7s forwards;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp .9s var(--ease-out) .9s forwards;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--navy-border);
+      opacity: 0;
+      animation: fadeUp .9s var(--ease-out) 1.1s forwards;
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+    .hero-stat-label {
+      font-family: var(--font-label);
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+
+    /* ── TICKER ── */
+    .ticker-bar {
+      background: var(--navy-card);
+      border-top: 1px solid var(--navy-border);
+      border-bottom: 1px solid var(--navy-border);
+      padding: .9rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 4rem;
+      animation: ticker 30s linear infinite;
+      width: max-content;
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      white-space: nowrap;
+      font-family: var(--font-label);
+      font-size: .72rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+    }
+    .ticker-item .dot { color: var(--gold); font-size: 1rem; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── ABOUT ── */
+    #about { padding: 8rem 0; position: relative; overflow: hidden; }
+    .about-bg-shape {
+      position: absolute;
+      right: -200px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(200,169,110,.05);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-frame {
+      aspect-ratio: 4/3;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img-inner {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(200,169,110,.04) 0%, transparent 60%),
+        repeating-linear-gradient(-45deg, transparent, transparent 2px, rgba(200,169,110,.015) 2px, rgba(200,169,110,.015) 4px);
+    }
+    .about-img-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      opacity: .15;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 130px;
+      height: 130px;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .about-img-badge-num {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--navy-deepest);
+      line-height: 1;
+    }
+    .about-img-badge-text {
+      font-family: var(--font-label);
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--navy-deepest);
+      margin-top: .25rem;
+    }
+    .about-content .label { margin-bottom: 1rem; }
+    .about-content .section-title { margin-bottom: 1.5rem; }
+    .about-content p { color: var(--grey-light); font-size: .97rem; margin-bottom: 1rem; line-height: 1.8; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+    .about-tag {
+      padding: .4rem 1rem;
+      border: 1px solid var(--navy-border);
+      font-family: var(--font-label);
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      transition: all .3s;
+    }
+    .about-tag:hover { border-color: var(--gold-dim); color: var(--gold); background: var(--gold-subtle); }
+
+    /* ── PRODUCTS ── */
+    #products { padding: 8rem 0; background: var(--navy-deepest); position: relative; }
+    .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+    .products-header-left .label { margin-bottom: 1rem; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--navy-border);
+      border: 1.5px solid var(--navy-border);
+    }
+    .product-card {
+      background: var(--navy-deep);
+      padding: 2.5rem 2rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background .3s;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease-out);
+    }
+    .product-card:hover { background: var(--navy-card); }
+    .product-card:hover::before { transform: scaleX(1); }
+    .product-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
+    .product-num { font-family: var(--font-label); font-size: .65rem; letter-spacing: .2em; color: var(--gold-dim); margin-bottom: .6rem; }
+    .product-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; color: var(--white); margin-bottom: .5rem; line-height: 1.2; }
+    .product-sub { font-family: var(--font-label); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .product-desc { font-size: .88rem; color: var(--grey-mid); line-height: 1.7; margin-bottom: 1.5rem; }
+    .product-specs { display: flex; flex-direction: column; gap: .5rem; }
+    .product-spec { display: flex; align-items: center; gap: .6rem; font-size: .78rem; color: var(--grey-mid); }
+    .product-spec::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-dim); flex-shrink: 0; }
+    .product-arrow {
+      position: absolute;
+      bottom: 2rem; right: 2rem;
+      width: 32px; height: 32px;
+      border: 1px solid var(--navy-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .8rem;
+      color: var(--grey-mid);
+      transition: all .3s;
+    }
+    .product-card:hover .product-arrow { border-color: var(--gold); color: var(--gold); transform: translate(2px,-2px); }
+
+    /* ── WHY US ── */
+    #why { padding: 8rem 0; position: relative; overflow: hidden; }
+    .why-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 10% 50%, rgba(200,169,110,.03) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 90% 20%, rgba(200,169,110,.02) 0%, transparent 70%);
+    }
+    .why-header { text-align: center; max-width: 640px; margin: 0 auto 5rem; }
+    .why-header .label { margin-bottom: 1rem; }
+    .why-header .section-title { margin-bottom: 1rem; }
+    .why-header p { font-size: .97rem; color: var(--grey-light); line-height: 1.75; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .why-card {
+      padding: 3rem 2rem;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s var(--ease-out);
+    }
+    .why-card:hover { transform: translateY(-6px); }
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform .5s var(--ease-out);
+    }
+    .why-card:hover::after { transform: scaleX(1); }
+    .why-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+    .why-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--white); margin-bottom: .75rem; }
+    .why-desc { font-size: .85rem; color: var(--grey-mid); line-height: 1.7; }
+    .why-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(200,169,110,.04);
+      line-height: 1;
+    }
+
+    /* ── APPLICATIONS ── */
+    #applications { padding: 8rem 0; background: var(--navy-deepest); }
+    .app-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+    .app-tabs { display: flex; gap: 0; border: 1px solid var(--navy-border); overflow: hidden; }
+    .app-tab {
+      padding: .65rem 1.4rem;
+      font-family: var(--font-label);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--grey-mid);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: all .3s;
+      border-right: 1px solid var(--navy-border);
+    }
+    .app-tab:last-child { border-right: none; }
+    .app-tab.active, .app-tab:hover { background: var(--gold); color: var(--navy-deepest); }
+    .app-panels { position: relative; }
+    .app-panel { display: none; }
+    .app-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .app-panel-img {
+      aspect-ratio: 4/3;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-panel-img-bg { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(200,169,110,.03) 0%, transparent 60%); }
+    .app-panel-emoji { font-size: 6rem; opacity: .2; }
+    .app-panel-content .label { margin-bottom: 1rem; }
+    .app-panel-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; margin-bottom: 1rem; line-height: 1.2; }
+    .app-panel-desc { font-size: .95rem; color: var(--grey-light); line-height: 1.8; margin-bottom: 2rem; }
+    .app-features { display: flex; flex-direction: column; gap: .8rem; }
+    .app-feature { display: flex; align-items: flex-start; gap: .8rem; font-size: .88rem; color: var(--grey-light); }
+    .app-feature-check {
+      width: 18px; height: 18px;
+      background: var(--gold-subtle);
+      border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+
+    /* ── CERTIFICATES ── */
+    #certs { padding: 5rem 0; border-top: 1px solid var(--navy-border); border-bottom: 1px solid var(--navy-border); }
+    .certs-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .certs-title { font-family: var(--font-label); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--grey-mid); }
+    .certs-list { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
+    .cert-item { text-align: center; }
+    .cert-badge {
+      width: 60px; height: 60px;
+      border: 1px solid var(--navy-border);
+      border-radius: 50%;
+      background: var(--navy-card);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto .5rem;
+      transition: border-color .3s;
+    }
+    .cert-item:hover .cert-badge { border-color: var(--gold-dim); }
+    .cert-name { font-family: var(--font-label); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey-mid); }
+
+    /* ── CONTACT ── */
+    #contact { padding: 8rem 0; position: relative; overflow: hidden; }
+    .contact-glow {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(200,169,110,.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-header { text-align: center; max-width: 560px; margin: 0 auto 5rem; }
+    .contact-header .label { margin-bottom: 1rem; }
+    .contact-header .section-title { margin-bottom: 1rem; }
+    .contact-header p { font-size: .95rem; color: var(--grey-light); line-height: 1.75; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-info-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-info-icon {
+      width: 44px; height: 44px;
+      background: var(--gold-subtle);
+      border: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-info-label { font-family: var(--font-label); font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; }
+    .contact-info-text { font-size: .92rem; color: var(--grey-light); line-height: 1.6; }
+    .contact-form { background: var(--navy-card); border: 1px solid var(--navy-border); padding: 3rem; }
+    .form-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 300; margin-bottom: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+    .form-label { font-family: var(--font-label); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--grey-mid); }
+    .form-input, .form-select, .form-textarea {
+      background: var(--navy-mid);
+      border: 1px solid var(--navy-border);
+      color: var(--white);
+      padding: .8rem 1rem;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color .3s;
+      width: 100%;
+    }
+    .form-textarea { min-height: 100px; resize: vertical; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold-dim); }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--grey-dark); }
+    .form-select option { background: var(--navy-card); }
+    .form-submit { width: 100%; margin-top: 1.5rem; padding: 1rem; font-size: .82rem; }
+    .form-note { font-size: .75rem; color: var(--grey-mid); text-align: center; margin-top: 1rem; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy-deepest); border-top: 1px solid var(--navy-border); padding: 4rem 0 2rem; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--navy-border); }
+    .footer-brand-desc { font-size: .88rem; color: var(--grey-mid); line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+    .footer-col-title { font-family: var(--font-label); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-links a { font-size: .88rem; color: var(--grey-mid); text-decoration: none; transition: color .3s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: .78rem; color: var(--grey-dark); }
+    .footer-copy a { color: var(--gold-dim); text-decoration: none; }
+    .footer-socials { display: flex; gap: .8rem; }
+    .footer-social {
+      width: 36px; height: 36px;
+      border: 1px solid var(--navy-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      color: var(--grey-mid);
+      text-decoration: none;
+      transition: all .3s;
+    }
+    .footer-social:hover { border-color: var(--gold-dim); color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ── MOBILE NAV ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,9,15,.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: .05em;
+      transition: color .3s;
+    }
+    .mobile-nav a:hover { color: var(--gold-light); }
+    .mobile-nav-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; color: var(--grey-mid); font-size: 1.5rem; cursor: pointer; }
+    .mobile-lang {
+      display: flex;
+      gap: .5rem;
+      margin-top: .5rem;
+    }
+    .mobile-lang .lang-btn {
+      font-size: .8rem;
+      padding: .4rem 1rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap { max-width: 500px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 1.5rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .app-panel.active { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .products-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .app-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .hero-decor-ring { display: none; }
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--gold);
+      color: var(--navy-deepest);
+      padding: 1rem 1.8rem;
+      font-family: var(--font-label);
+      font-size: .78rem;
+      letter-spacing: .14em;
+      font-weight: 600;
+      z-index: 9999;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all .4s var(--ease-out);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed;
+      bottom: 2rem; left: 2rem;
+      width: 44px; height: 44px;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--grey-mid);
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all .3s var(--ease-out);
+      z-index: 500;
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { border-color: var(--gold-dim); color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="header">
+  <div class="container">
+    <a href="#" class="logo">
+      <span class="logo-main">PAVISE <span>NANO</span>TEC</span>
+      <span class="logo-sub" data-i18n="logoSub"></span>
+    </a>
+    <nav>
+      <a href="#hero"         data-i18n="navHome"></a>
+      <a href="#about"        data-i18n="navAbout"></a>
+      <a href="#products"     data-i18n="navProducts"></a>
+      <a href="#applications" data-i18n="navApps"></a>
+      <a href="#contact" class="nav-cta" data-i18n="navContact"></a>
+    </nav>
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="btn-vi" onclick="setLang('vi')">VI</button>
+        <div class="lang-divider"></div>
+        <button class="lang-btn" id="btn-kr" onclick="setLang('kr')">KR</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── MOBILE NAV ── -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="#hero"         onclick="closeMobile()" data-i18n="navHome"></a>
+  <a href="#about"        onclick="closeMobile()" data-i18n="navAbout"></a>
+  <a href="#products"     onclick="closeMobile()" data-i18n="navProducts"></a>
+  <a href="#applications" onclick="closeMobile()" data-i18n="navApps"></a>
+  <a href="#why"          onclick="closeMobile()" data-i18n="navWhy"></a>
+  <a href="#contact"      onclick="closeMobile()" data-i18n="navContact"></a>
+  <div class="mobile-lang">
+    <button class="lang-btn" id="mbtn-vi" onclick="setLang('vi')">VI</button>
+    <button class="lang-btn" id="mbtn-kr" onclick="setLang('kr')">KR</button>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-decor-ring"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-pretitle">
+        <div class="hero-pretitle-dot"></div>
+        <span class="label" data-i18n="heroPretitle"></span>
+      </div>
+      <h1 class="hero-h1">
+        <strong data-i18n="heroH1Strong"></strong>
+        <em data-i18n="heroH1Em"></em>
+      </h1>
+      <p class="hero-desc" data-i18n="heroDesc"></p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary" data-i18n="heroCta1"></a>
+        <a href="#contact"  class="btn-ghost"   data-i18n="heroCta2"></a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">15+</div>
+          <div class="hero-stat-label" data-i18n="statYears"></div>
+        </div>
+        <div>
+          <div class="hero-stat-num">50+</div>
+          <div class="hero-stat-label" data-i18n="statCountries"></div>
+        </div>
+        <div>
+          <div class="hero-stat-num">99%</div>
+          <div class="hero-stat-label" data-i18n="statSatisfied"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="ticker-track">
+    <!-- injected by JS -->
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-bg-shape"></div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-frame">
+          <div class="about-img-inner"></div>
+          <div class="about-img-icon">🧪</div>
+        </div>
+        <div class="about-img-badge">
+          <div class="about-img-badge-num">2009</div>
+          <div class="about-img-badge-text" data-i18n="aboutBadge"></div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="reveal"><span class="label"><span class="gold-line"></span><span data-i18n="aboutLabel"></span></span></div>
+        <h2 class="section-title reveal reveal-delay-1" data-i18n="aboutTitle"></h2>
+        <p class="reveal reveal-delay-2" data-i18n="aboutP1"></p>
+        <p class="reveal reveal-delay-3" data-i18n="aboutP2"></p>
+        <div class="about-tags reveal reveal-delay-4" id="about-tags"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section id="products">
+  <div class="container">
+    <div class="products-header">
+      <div>
+        <div class="reveal"><span class="label"><span class="gold-line"></span><span data-i18n="productsLabel"></span></span></div>
+        <h2 class="section-title reveal reveal-delay-1" data-i18n="productsTitle"></h2>
+      </div>
+      <a href="#contact" class="btn-ghost reveal" data-i18n="productsQuote"></a>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section id="why">
+  <div class="why-bg"></div>
+  <div class="container">
+    <div class="why-header">
+      <div class="reveal"><span class="label"><span class="gold-line"></span><span data-i18n="whyLabel"></span></span></div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="whyTitle"></h2>
+      <p class="reveal reveal-delay-2" data-i18n="whyDesc"></p>
+    </div>
+    <div class="why-grid" id="why-grid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── APPLICATIONS ── -->
+<section id="applications">
+  <div class="container">
+    <div class="app-header">
+      <div>
+        <div class="reveal"><span class="label"><span class="gold-line"></span><span data-i18n="appLabel"></span></span></div>
+        <h2 class="section-title reveal reveal-delay-1" data-i18n="appTitle"></h2>
+      </div>
+      <div class="app-tabs reveal" id="app-tabs">
+        <!-- injected by JS -->
+      </div>
+    </div>
+    <div class="app-panels" id="app-panels">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATES ── -->
+<section id="certs">
+  <div class="container">
+    <div class="certs-inner">
+      <div class="certs-title reveal" data-i18n="certsTitle"></div>
+      <div class="certs-list">
+        <div class="cert-item reveal"><div class="cert-badge">🏅</div><div class="cert-name">ISO 9001:2015</div></div>
+        <div class="cert-item reveal reveal-delay-1"><div class="cert-badge">🌿</div><div class="cert-name">REACH EU</div></div>
+        <div class="cert-item reveal reveal-delay-2"><div class="cert-badge">🔬</div><div class="cert-name">KOLAS</div></div>
+        <div class="cert-item reveal reveal-delay-3"><div class="cert-badge">✅</div><div class="cert-name">RoHS</div></div>
+        <div class="cert-item reveal reveal-delay-4"><div class="cert-badge">⭐</div><div class="cert-name">Korea Quality</div></div>
+        <div class="cert-item reveal reveal-delay-4"><div class="cert-badge">🛡️</div><div class="cert-name">Inno-Biz</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="container">
+    <div class="contact-header">
+      <div class="reveal"><span class="label"><span class="gold-line"></span><span data-i18n="contactLabel"></span></span></div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="contactTitle"></h2>
+      <p class="reveal reveal-delay-2" data-i18n="contactDesc"></p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label" data-i18n="ciAddress"></div>
+            <div class="contact-info-text" data-i18n="ciAddressVal"></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📞</div>
+          <div>
+            <div class="contact-info-label" data-i18n="ciPhone"></div>
+            <div class="contact-info-text">
+              (+84) 028 1234 5678<br/>(+84) 090 123 4567
+            </div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✉️</div>
+          <div>
+            <div class="contact-info-label" data-i18n="ciEmail"></div>
+            <div class="contact-info-text">
+              info@pavise-vietnam.vn<br/>sales@pavise-vietnam.vn
+            </div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🕐</div>
+          <div>
+            <div class="contact-info-label" data-i18n="ciHours"></div>
+            <div class="contact-info-text" data-i18n="ciHoursVal"></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-1">
+        <div class="form-title" data-i18n="formTitle"></div>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" data-i18n="fName"></label>
+              <input type="text" class="form-input" id="f-name-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="fCompany"></label>
+              <input type="text" class="form-input" id="f-company-input" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" data-i18n="fEmail"></label>
+              <input type="email" class="form-input" id="f-email-input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="fPhone"></label>
+              <input type="tel" class="form-input" id="f-phone-input" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="fIndustry"></label>
+            <select class="form-select form-input" id="f-industry-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="fMessage"></label>
+            <textarea class="form-textarea" id="f-message-input"></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit" data-i18n="fSubmit"></button>
+          <p class="form-note" data-i18n="fNote"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="logo">
+          <span class="logo-main">PAVISE <span>NANO</span>TEC</span>
+          <span class="logo-sub" data-i18n="logoSub"></span>
+        </a>
+        <p class="footer-brand-desc" data-i18n="footerDesc"></p>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footerColProducts"></div>
+        <ul class="footer-links">
+          <li><a href="#">AutoShield Pro</a></li>
+          <li><a href="#">GlassGuard</a></li>
+          <li><a href="#">IndustrialCoat</a></li>
+          <li><a href="#">BuildShield</a></li>
+          <li><a href="#">AeroGuard</a></li>
+          <li><a href="#">FabricNano</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footerColCompany"></div>
+        <ul class="footer-links" id="footer-company-links"></ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-i18n="footerColSupport"></div>
+        <ul class="footer-links" id="footer-support-links"></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-i18n="footerCopy"></div>
+      <div class="footer-socials">
+        <a href="#" class="footer-social">f</a>
+        <a href="#" class="footer-social">in</a>
+        <a href="#" class="footer-social">yt</a>
+        <a href="#" class="footer-social">z</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ──────────────── SCRIPTS ──────────────── -->
+<script>
+/* ═══════════════════════════════════════════
+   TRANSLATIONS
+═══════════════════════════════════════════ */
+const T = {
+  vi: {
+    pageTitle:      'PAVISE NANOTEC – Đại Lý Chính Thức Tại Việt Nam',
+    logoSub:        'Vietnam Official Agent',
+    navHome:        'Trang Chủ',
+    navAbout:       'Giới Thiệu',
+    navProducts:    'Sản Phẩm',
+    navApps:        'Ứng Dụng',
+    navWhy:         'Vì Sao Chọn Chúng Tôi',
+    navContact:     'Liên Hệ',
+
+    heroPretitle:   'Công Nghệ Nano Hàng Đầu Hàn Quốc',
+    heroH1Strong:   'Bảo Vệ Hoàn Hảo',
+    heroH1Em:       'Với Công Nghệ Nano',
+    heroDesc:       'Đại lý chính thức của PAVISE NANOTEC Hàn Quốc tại Việt Nam — cung cấp giải pháp phủ nano cao cấp cho ngành ô tô, công nghiệp và xây dựng với tiêu chuẩn quốc tế.',
+    heroCta1:       'Xem Sản Phẩm →',
+    heroCta2:       'Tư Vấn Miễn Phí',
+    statYears:      'Năm Kinh Nghiệm',
+    statCountries:  'Quốc Gia Xuất Khẩu',
+    statSatisfied:  'Khách Hàng Hài Lòng',
+
+    ticker: ['Phủ Nano Xe Hơi','Bảo Vệ Công Nghiệp','Kính Nano Chống Bám Nước','Sơn Phủ Cứng Ceramic','Chứng Nhận ISO 9001','Sản Xuất Tại Hàn Quốc','Đại Lý Chính Hãng'],
+
+    aboutBadge:  'Thành Lập\nTại Hàn Quốc',
+    aboutLabel:  'Về Chúng Tôi',
+    aboutTitle:  'Công Nghệ Nano <em>Đỉnh Cao</em><br/>Từ Hàn Quốc',
+    aboutP1:     'PAVISE NANOTEC là thương hiệu hàng đầu Hàn Quốc chuyên nghiên cứu và sản xuất các giải pháp phủ nano tiên tiến. Với hơn 15 năm kinh nghiệm, chúng tôi cung cấp công nghệ bảo vệ bề mặt vượt trội cho hàng trăm đối tác trên toàn cầu.',
+    aboutP2:     'Là đại lý chính thức tại Việt Nam, chúng tôi cam kết mang đến sản phẩm chính hãng 100%, hỗ trợ kỹ thuật chuyên nghiệp và dịch vụ hậu mãi tận tâm cho thị trường Việt Nam.',
+    aboutTags:   ['Công Nghệ Hàn Quốc','ISO 9001:2015','Chính Hãng 100%','Nano Ceramic','R&D Chuyên Sâu','Xuất Khẩu Toàn Cầu'],
+
+    productsLabel: 'Dòng Sản Phẩm',
+    productsTitle: 'Giải Pháp <em>Nano</em><br/>Toàn Diện',
+    productsQuote: 'Yêu Cầu Báo Giá →',
+    products: [
+      { icon:'🚗', num:'01 — Ô TÔ',      name:'PAVISE AutoShield Pro',  sub:'Ceramic Nano Coating 9H',          desc:'Lớp phủ ceramic nano cứng độ 9H, bảo vệ sơn xe khỏi trầy xước, UV, oxy hóa. Hiệu lực lên đến 5 năm.', specs:['Độ cứng: 9H Ceramic','Bảo vệ UV 99%','Hiệu lực: 5 năm'] },
+      { icon:'🪟', num:'02 — KÍNH',       name:'PAVISE GlassGuard',      sub:'Nano Hydrophobic Glass',           desc:'Phủ nano kính siêu kỵ nước, tăng khả năng quan sát khi lái xe trong mưa. Chống bám bụi và dầu mỡ.', specs:['Góc tiếp xúc nước: >110°','Tự làm sạch','Chống UV & bụi'] },
+      { icon:'🏭', num:'03 — CÔNG NGHIỆP',name:'PAVISE IndustrialCoat',  sub:'Anti-Corrosion Nano Coat',        desc:'Lớp phủ chống ăn mòn cao cấp cho kim loại, thép công nghiệp. Chịu nhiệt độ cao và môi trường khắc nghiệt.', specs:['Chịu nhiệt tới 400°C','Chống ăn mòn vượt trội','Chịu hóa chất mạnh'] },
+      { icon:'🏗️',num:'04 — XÂY DỰNG',  name:'PAVISE BuildShield',     sub:'Stone & Concrete Protector',      desc:'Bảo vệ bề mặt đá, bê tông, gạch khỏi thấm nước, rêu mốc và ô nhiễm môi trường.', specs:['Chống thấm cực mạnh','Kháng rêu mốc','Dùng cho ngoại thất'] },
+      { icon:'✈️', num:'05 — HÀNG KHÔNG',name:'PAVISE AeroGuard',       sub:'Aerospace Grade Nano',            desc:'Công nghệ phủ nano cấp độ hàng không — chống ăn mòn mặn biển, bảo vệ kết cấu kim loại cao cấp.', specs:['Chuẩn hàng không','Chống muối biển','Siêu bền'] },
+      { icon:'🛋️', num:'06 — NỘI THẤT',  name:'PAVISE FabricNano',      sub:'Textile & Leather Protection',   desc:'Phủ nano vải, da, nội thất xe và đồ nội thất. Chống nước, chống bẩn, dễ vệ sinh.', specs:['Chống nước & dầu','Kháng khuẩn 99.9%','An toàn sức khỏe'] },
+    ],
+
+    whyLabel: 'Lý Do Chọn Chúng Tôi',
+    whyTitle: 'Tại Sao <em>Pavise</em><br/>Là Lựa Chọn Hàng Đầu',
+    whyDesc:  'Chúng tôi không chỉ bán sản phẩm — chúng tôi cung cấp giải pháp bảo vệ toàn diện với sự hỗ trợ kỹ thuật chuyên nghiệp.',
+    whyCards: [
+      { icon:'🔬', title:'Công Nghệ Độc Quyền',    desc:'Công thức nano độc quyền được nghiên cứu bởi đội ngũ tiến sĩ tại Hàn Quốc với hơn 15 năm kinh nghiệm.' },
+      { icon:'🏆', title:'Chứng Nhận Quốc Tế',     desc:'Sản phẩm đạt chuẩn ISO 9001:2015, REACH EU và nhiều chứng nhận quốc tế khác về an toàn và chất lượng.' },
+      { icon:'🛠️', title:'Hỗ Trợ Kỹ Thuật 24/7',  desc:'Đội ngũ kỹ thuật viên được đào tạo tại Hàn Quốc sẵn sàng hỗ trợ lắp đặt, hướng dẫn và xử lý sự cố.' },
+      { icon:'📦', title:'Phân Phối Chính Hãng',   desc:'100% sản phẩm chính hãng nhập khẩu trực tiếp từ nhà máy PAVISE NANOTEC tại Hàn Quốc, có tem chứng nhận.' },
+    ],
+
+    appLabel: 'Lĩnh Vực Ứng Dụng',
+    appTitle: 'Nano Bảo Vệ <em>Mọi Bề Mặt</em>',
+    appTabs:  ['Ô Tô','Công Nghiệp','Xây Dựng'],
+    appPanels: [
+      { label:'Ngành Ô Tô',       title:'Bảo Vệ Xe Hơi<br/>Đẳng Cấp Cao Cấp', emoji:'🚘', desc:'Công nghệ phủ nano PAVISE mang lại lớp bảo vệ hoàn hảo cho sơn xe, kính, la-zăng và nội thất. Xe luôn bóng đẹp, dễ vệ sinh và bền màu vượt thời gian.', features:['Bảo vệ lớp sơn gốc khỏi UV và oxy hóa','Hiệu ứng tự làm sạch, dễ rửa xe','Kính siêu kỵ nước, tăng an toàn lái xe','Nội thất kháng bẩn, kháng khuẩn'] },
+      { label:'Công Nghiệp',      title:'Bảo Vệ Thiết Bị<br/>Công Nghiệp Nặng', emoji:'🏭', desc:'Giải pháp phủ nano cho máy móc, thiết bị công nghiệp, đường ống và kết cấu thép. Chống ăn mòn, chịu nhiệt và hóa chất mạnh.', features:['Chống ăn mòn trong môi trường khắc nghiệt','Chịu nhiệt độ cao tới 400°C','Giảm ma sát, tăng tuổi thọ thiết bị','Tiết kiệm chi phí bảo trì lâu dài'] },
+      { label:'Xây Dựng',         title:'Bảo Vệ Công Trình<br/>Kiến Trúc Vĩnh Cửu', emoji:'🏗️', desc:'Phủ nano bề mặt đá, bê tông, kính tòa nhà và gạch ốp lát. Chống thấm nước, rêu mốc và giữ vẻ đẹp công trình theo thời gian.', features:['Chống thấm nước mưa và độ ẩm','Kháng rêu mốc, tảo và ô nhiễm','Bảo vệ kính mặt dựng tòa nhà','Tăng tuổi thọ công trình lên đến 20 năm'] },
+    ],
+
+    certsTitle: 'Chứng Nhận & Tiêu Chuẩn',
+
+    contactLabel: 'Liên Hệ',
+    contactTitle: 'Hãy Để Chúng Tôi<br/><em>Tư Vấn Cho Bạn</em>',
+    contactDesc:  'Đội ngũ chuyên gia của chúng tôi sẵn sàng hỗ trợ tư vấn giải pháp nano phù hợp nhất cho nhu cầu của bạn.',
+    ciAddress:    'Địa Chỉ',
+    ciAddressVal: 'Tầng 8, Tòa nhà Center Point<br/>106 Nguyễn Văn Trỗi, Phú Nhuận<br/>TP. Hồ Chí Minh, Việt Nam',
+    ciPhone:      'Điện Thoại',
+    ciEmail:      'Email',
+    ciHours:      'Giờ Làm Việc',
+    ciHoursVal:   'Thứ 2 – Thứ 6: 8:00 – 18:00<br/>Thứ 7: 8:00 – 12:00',
+
+    formTitle:   'Gửi Yêu Cầu Tư Vấn',
+    fName:       'Họ & Tên *',
+    fNamePh:     'Nguyễn Văn A',
+    fCompany:    'Công Ty',
+    fCompanyPh:  'Tên công ty (nếu có)',
+    fEmail:      'Email *',
+    fEmailPh:    'email@congty.vn',
+    fPhone:      'Số Điện Thoại *',
+    fPhonePh:    '090 000 0000',
+    fIndustry:   'Lĩnh Vực Quan Tâm',
+    fIndustryOpts: ['-- Chọn lĩnh vực --','Ô Tô / Xe Hơi','Công Nghiệp / Sản Xuất','Xây Dựng / Bất Động Sản','Hàng Không / Hải Quân','Nội Thất / Vải Vóc','Khác'],
+    fMessage:    'Nội Dung',
+    fMessagePh:  'Mô tả nhu cầu hoặc câu hỏi của bạn...',
+    fSubmit:     'Gửi Yêu Cầu Tư Vấn →',
+    fNote:       'Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.',
+    toastMsg:    '✓ Yêu cầu đã được gửi thành công!',
+
+    footerDesc:        'Đại lý chính thức tại Việt Nam của PAVISE NANOTEC Hàn Quốc — cung cấp giải pháp phủ nano cao cấp cho mọi ngành công nghiệp.',
+    footerColProducts: 'Sản Phẩm',
+    footerColCompany:  'Công Ty',
+    footerColSupport:  'Hỗ Trợ',
+    footerCompanyLinks: [
+      { text:'Về Chúng Tôi',          href:'#about' },
+      { text:'Tại Sao Chọn Pavise',   href:'#why' },
+      { text:'Ứng Dụng',              href:'#applications' },
+      { text:'Chứng Nhận',            href:'#certs' },
+      { text:'Nhà Sản Xuất Hàn Quốc', href:'https://www.pavisenanotec.kr', target:'_blank' },
+    ],
+    footerSupportLinks: [
+      { text:'Liên Hệ Tư Vấn',      href:'#contact' },
+      { text:'Tải Catalogue',        href:'#' },
+      { text:'Hướng Dẫn Sử Dụng',   href:'#' },
+      { text:'Chính Sách Bảo Hành', href:'#' },
+      { text:'Tuyển Dụng Đại Lý',   href:'#' },
+    ],
+    footerCopy: '© 2024 PAVISE NANOTEC Vietnam Agent. Đại lý chính thức của <a href="https://www.pavisenanotec.kr" target="_blank">PAVISE NANOTEC Co., Ltd.</a> Hàn Quốc.',
+  },
+
+  /* ── KOREAN ───────────────────────────── */
+  kr: {
+    pageTitle:      'PAVISE NANOTEC – 베트남 공식 에이전트',
+    logoSub:        '베트남 공식 에이전트',
+    navHome:        '홈',
+    navAbout:       '회사소개',
+    navProducts:    '제품',
+    navApps:        '적용분야',
+    navWhy:         '선택 이유',
+    navContact:     '문의하기',
+
+    heroPretitle:   '한국 최고의 나노 기술',
+    heroH1Strong:   '완벽한 보호',
+    heroH1Em:       '나노 기술로',
+    heroDesc:       'PAVISE NANOTEC 한국 본사의 베트남 공식 에이전트 — 자동차, 산업, 건설 분야에 최고급 나노 코팅 솔루션을 국제 기준으로 공급합니다.',
+    heroCta1:       '제품 보기 →',
+    heroCta2:       '무료 상담',
+    statYears:      '년 경험',
+    statCountries:  '수출 국가',
+    statSatisfied:  '고객 만족도',
+
+    ticker: ['자동차 나노 코팅','산업 보호 솔루션','나노 발수 유리','세라믹 하드코팅','ISO 9001 인증','한국산 제품','공식 에이전트'],
+
+    aboutBadge:  '설립\n한국',
+    aboutLabel:  '회사 소개',
+    aboutTitle:  '한국의 <em>최첨단</em><br/>나노 기술',
+    aboutP1:     'PAVISE NANOTEC은 최첨단 나노 코팅 솔루션을 연구·제조하는 한국 최고의 브랜드입니다. 15년 이상의 경험을 바탕으로 전 세계 수백 개의 파트너에게 탁월한 표면 보호 기술을 제공하고 있습니다.',
+    aboutP2:     '베트남 공식 에이전트로서 100% 정품 제품 공급, 전문 기술 지원, 그리고 베트남 시장을 위한 헌신적인 사후 서비스를 약속합니다.',
+    aboutTags:   ['한국 기술','ISO 9001:2015','100% 정품','나노 세라믹','심층 R&D','글로벌 수출'],
+
+    productsLabel: '제품 라인업',
+    productsTitle: '<em>나노</em> 종합<br/>솔루션',
+    productsQuote: '견적 요청 →',
+    products: [
+      { icon:'🚗', num:'01 — 자동차',    name:'PAVISE AutoShield Pro',  sub:'Ceramic Nano Coating 9H',         desc:'9H 세라믹 나노 코팅으로 스크래치, UV, 산화로부터 도장을 보호합니다. 최대 5년 효력 지속.', specs:['경도: 9H 세라믹','UV 차단 99%','효력: 최대 5년'] },
+      { icon:'🪟', num:'02 — 유리',      name:'PAVISE GlassGuard',      sub:'Nano Hydrophobic Glass',          desc:'초발수 나노 유리 코팅으로 빗속 주행 시 시야를 향상시킵니다. 먼지·유분 부착 방지.', specs:['접촉각: >110°','셀프 클리닝','UV·먼지 차단'] },
+      { icon:'🏭', num:'03 — 산업',      name:'PAVISE IndustrialCoat',  sub:'Anti-Corrosion Nano Coat',       desc:'금속 및 산업용 강철을 위한 고급 방식 코팅. 고온 및 혹독한 환경에서도 내구성 탁월.', specs:['내열 400°C','탁월한 방식 성능','강한 화학물질 내성'] },
+      { icon:'🏗️',num:'04 — 건설',      name:'PAVISE BuildShield',     sub:'Stone & Concrete Protector',     desc:'석재, 콘크리트, 타일 표면을 침수, 이끼, 환경 오염으로부터 보호합니다.', specs:['강력한 방수','이끼·곰팡이 방지','외장재 적용'] },
+      { icon:'✈️', num:'05 — 항공',      name:'PAVISE AeroGuard',       sub:'Aerospace Grade Nano',           desc:'항공우주급 나노 코팅 — 해염 부식 방지, 고급 금속 구조물 보호.', specs:['항공우주 기준','해염 방지','초내구성'] },
+      { icon:'🛋️', num:'06 — 인테리어', name:'PAVISE FabricNano',      sub:'Textile & Leather Protection',  desc:'차량 및 가구의 직물·가죽에 나노 코팅 적용. 방수, 오염 방지, 간편 청소.', specs:['방수·방유','항균 99.9%','안전한 성분'] },
+    ],
+
+    whyLabel: '선택 이유',
+    whyTitle: '왜 <em>Pavise</em>가<br/>최고의 선택인가',
+    whyDesc:  '저희는 단순히 제품을 판매하는 것이 아니라 — 전문 기술 지원을 통한 종합 보호 솔루션을 제공합니다.',
+    whyCards: [
+      { icon:'🔬', title:'독점 기술',       desc:'한국 박사팀이 15년 이상의 경험으로 연구한 독점 나노 공식.' },
+      { icon:'🏆', title:'국제 인증',       desc:'ISO 9001:2015, REACH EU 등 안전 및 품질에 관한 다수의 국제 인증 획득.' },
+      { icon:'🛠️', title:'24/7 기술 지원', desc:'한국에서 교육받은 기술 전문가팀이 설치, 가이드, 문제 해결을 위해 대기 중.' },
+      { icon:'📦', title:'정품 유통',       desc:'PAVISE NANOTEC 한국 공장에서 직수입한 100% 정품, 인증 스티커 포함.' },
+    ],
+
+    appLabel: '적용 분야',
+    appTitle: '나노로 <em>모든 표면</em> 보호',
+    appTabs:  ['자동차','산업','건설'],
+    appPanels: [
+      { label:'자동차 분야',  title:'프리미엄<br/>자동차 보호', emoji:'🚘', desc:'PAVISE 나노 코팅 기술은 도장, 유리, 휠, 인테리어에 완벽한 보호층을 제공합니다. 항상 빛나는 외관, 손쉬운 관리 및 내구성 있는 색상.', features:['UV 및 산화로부터 원도장 보호','셀프 클리닝 효과, 세차 용이','초발수 유리, 운전 안전성 향상','오염 방지 및 항균 인테리어'] },
+      { label:'산업',        title:'중장비<br/>산업 보호', emoji:'🏭', desc:'기계, 산업 설비, 배관, 철골 구조물을 위한 나노 코팅 솔루션. 부식 방지, 내열성 및 화학물질 저항성.', features:['혹독한 환경에서 부식 방지','최대 400°C 고온 내성','마찰 감소, 장비 수명 연장','장기적 유지보수 비용 절감'] },
+      { label:'건설',        title:'영구적인<br/>건축물 보호', emoji:'🏗️', desc:'석재, 콘크리트, 건물 유리, 타일에 나노 코팅. 침수, 이끼, 오염 방지 및 시간이 지나도 건물 미관 유지.', features:['빗물 및 습기 방수','이끼·조류·오염 저항','커튼월 유리 보호','건물 수명 최대 20년 연장'] },
+    ],
+
+    certsTitle: '인증 및 기준',
+
+    contactLabel: '문의',
+    contactTitle: '저희가<br/><em>도와드리겠습니다</em>',
+    contactDesc:  '전문가 팀이 귀하의 요구에 맞는 최적의 나노 솔루션을 안내해드릴 준비가 되어 있습니다.',
+    ciAddress:    '주소',
+    ciAddressVal: '8층, Center Point 빌딩<br/>106 Nguyen Van Troi, Phu Nhuan<br/>호찌민시, 베트남',
+    ciPhone:      '전화',
+    ciEmail:      '이메일',
+    ciHours:      '운영 시간',
+    ciHoursVal:   '월~금: 8:00 – 18:00<br/>토: 8:00 – 12:00',
+
+    formTitle:   '상담 요청 보내기',
+    fName:       '성함 *',
+    fNamePh:     '홍길동',
+    fCompany:    '회사명',
+    fCompanyPh:  '회사명 (선택)',
+    fEmail:      '이메일 *',
+    fEmailPh:    'email@company.com',
+    fPhone:      '전화번호 *',
+    fPhonePh:    '010-0000-0000',
+    fIndustry:   '관심 분야',
+    fIndustryOpts: ['-- 분야 선택 --','자동차','산업 / 제조','건설 / 부동산','항공 / 해군','인테리어 / 섬유','기타'],
+    fMessage:    '내용',
+    fMessagePh:  '요구사항 또는 질문을 입력해 주세요...',
+    fSubmit:     '상담 요청 보내기 →',
+    fNote:       '영업일 기준 24시간 이내에 답변드립니다.',
+    toastMsg:    '✓ 요청이 성공적으로 전송되었습니다!',
+
+    footerDesc:        '베트남 공식 에이전트 · 모든 산업을 위한 PAVISE NANOTEC 고급 나노 코팅 솔루션.',
+    footerColProducts: '제품',
+    footerColCompany:  '회사',
+    footerColSupport:  '지원',
+    footerCompanyLinks: [
+      { text:'회사 소개',        href:'#about' },
+      { text:'선택 이유',        href:'#why' },
+      { text:'적용 분야',        href:'#applications' },
+      { text:'인증',             href:'#certs' },
+      { text:'한국 제조사',      href:'https://www.pavisenanotec.kr', target:'_blank' },
+    ],
+    footerSupportLinks: [
+      { text:'상담 문의',      href:'#contact' },
+      { text:'카탈로그 다운',  href:'#' },
+      { text:'사용 설명서',    href:'#' },
+      { text:'보증 정책',      href:'#' },
+      { text:'대리점 모집',    href:'#' },
+    ],
+    footerCopy: '© 2024 PAVISE NANOTEC Vietnam Agent. <a href="https://www.pavisenanotec.kr" target="_blank">PAVISE NANOTEC Co., Ltd.</a> 한국 공식 에이전트.',
+  }
+};
+
+/* ═══════════════════════════════════════════
+   LANGUAGE ENGINE
+═══════════════════════════════════════════ */
+let currentLang = 'vi';
+
+function detectLang() {
+  // 1. URL path: /vi or /kr
+  const path = window.location.pathname;
+  if (path.endsWith('/kr') || path.endsWith('/kr/')) return 'kr';
+  if (path.endsWith('/vi') || path.endsWith('/vi/')) return 'vi';
+  // 2. URL search: ?lang=kr
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('lang') === 'kr') return 'kr';
+  if (params.get('lang') === 'vi') return 'vi';
+  // 3. localStorage
+  const stored = localStorage.getItem('pavise-lang');
+  if (stored === 'kr' || stored === 'vi') return stored;
+  // 4. Browser language
+  const bl = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  if (bl.startsWith('ko')) return 'kr';
+  return 'vi'; // default
+}
+
+function setLang(lang) {
+  if (lang === currentLang) return;
+  currentLang = lang;
+  localStorage.setItem('pavise-lang', lang);
+  // Update URL path without reload
+  const newPath = '/' + lang;
+  history.pushState({ lang }, '', newPath);
+  applyLang(lang);
+}
+
+function applyLang(lang) {
+  const t = T[lang];
+  document.getElementById('html-root').lang = lang === 'vi' ? 'vi' : 'ko';
+  document.title = t.pageTitle;
+
+  // data-i18n simple text
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  // Lang btn active state
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    const id = btn.id.replace('btn-','').replace('mbtn-','');
+    btn.classList.toggle('active', id === lang);
+  });
+
+  // Ticker
+  buildTicker(t.ticker);
+
+  // About tags
+  const tagsEl = document.getElementById('about-tags');
+  tagsEl.innerHTML = t.aboutTags.map(tag => `<span class="about-tag">${tag}</span>`).join('');
+
+  // Products grid
+  buildProducts(t.products);
+
+  // Why cards
+  buildWhyCards(t.whyCards);
+
+  // App tabs & panels
+  buildApps(t.appTabs, t.appPanels);
+
+  // Form placeholders & select options
+  document.getElementById('f-name-input').placeholder    = t.fNamePh;
+  document.getElementById('f-company-input').placeholder = t.fCompanyPh;
+  document.getElementById('f-email-input').placeholder   = t.fEmailPh;
+  document.getElementById('f-phone-input').placeholder   = t.fPhonePh;
+  document.getElementById('f-message-input').placeholder = t.fMessagePh;
+  const sel = document.getElementById('f-industry-select');
+  sel.innerHTML = t.fIndustryOpts.map((o,i) => `<option value="${i===0?'':o}">${o}</option>`).join('');
+
+  // Footer links
+  const fcLinks = document.getElementById('footer-company-links');
+  fcLinks.innerHTML = t.footerCompanyLinks.map(l =>
+    `<li><a href="${l.href}"${l.target?' target="'+l.target+'"':''}>${l.text}</a></li>`
+  ).join('');
+  const fsLinks = document.getElementById('footer-support-links');
+  fsLinks.innerHTML = t.footerSupportLinks.map(l =>
+    `<li><a href="${l.href}">${l.text}</a></li>`
+  ).join('');
+
+  // Re-observe reveal elements
+  revealAll();
+}
+
+/* ── Build helpers ── */
+function buildTicker(items) {
+  const doubled = [...items, ...items];
+  document.getElementById('ticker-track').innerHTML = doubled.map(txt =>
+    `<div class="ticker-item"><span class="dot">◆</span> ${txt}</div>`
+  ).join('');
+}
+
+function buildProducts(products) {
+  document.getElementById('products-grid').innerHTML = products.map((p, i) => {
+    const delay = i % 3 === 0 ? '' : ` reveal-delay-${i % 3}`;
+    return `
+    <div class="product-card reveal${delay}">
+      <span class="product-icon">${p.icon}</span>
+      <div class="product-num">${p.num}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-sub">${p.sub}</div>
+      <p class="product-desc">${p.desc}</p>
+      <div class="product-specs">
+        ${p.specs.map(s => `<div class="product-spec">${s}</div>`).join('')}
+      </div>
+      <div class="product-arrow">↗</div>
+    </div>`;
+  }).join('');
+}
+
+function buildWhyCards(cards) {
+  document.getElementById('why-grid').innerHTML = cards.map((c, i) => {
+    const delay = i === 0 ? '' : ` reveal-delay-${i}`;
+    return `
+    <div class="why-card reveal${delay}">
+      <div class="why-num">0${i+1}</div>
+      <div class="why-icon">${c.icon}</div>
+      <div class="why-title">${c.title}</div>
+      <p class="why-desc">${c.desc}</p>
+    </div>`;
+  }).join('');
+}
+
+function buildApps(tabs, panels) {
+  const tabsEl   = document.getElementById('app-tabs');
+  const panelsEl = document.getElementById('app-panels');
+  const ids = ['auto','industry','build'];
+
+  tabsEl.innerHTML = tabs.map((t, i) => {
+    const active = i === 0 ? ' active' : '';
+    return `<button class="app-tab${active}" onclick="switchApp('${ids[i]}',this)">${t}</button>`;
+  }).join('');
+
+  panelsEl.innerHTML = panels.map((p, i) => {
+    const active = i === 0 ? ' active' : '';
+    return `
+    <div class="app-panel${active}" id="app-${ids[i]}">
+      <div class="app-panel-img">
+        <div class="app-panel-img-bg"></div>
+        <div class="app-panel-emoji">${p.emoji}</div>
+      </div>
+      <div class="app-panel-content">
+        <span class="label"><span class="gold-line"></span>${p.label}</span>
+        <h3 class="app-panel-title">${p.title}</h3>
+        <p class="app-panel-desc">${p.desc}</p>
+        <div class="app-features">
+          ${p.features.map(f => `<div class="app-feature"><div class="app-feature-check">✓</div>${f}</div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL & UI
+═══════════════════════════════════════════ */
+const header = document.getElementById('header');
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY > 60;
+  header.classList.toggle('scrolled', scrolled);
+  backTop.classList.toggle('visible', scrolled);
+});
+
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.remove('open');
+});
+function closeMobile() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function switchApp(id, btn) {
+  document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('app-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.textContent = T[currentLang].toastMsg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3500);
+  e.target.reset();
+}
+
+/* ── Intersection Observer (reveal) ── */
+let observer;
+function revealAll() {
+  if (observer) observer.disconnect();
+  const els = document.querySelectorAll('.reveal');
+  els.forEach(el => { el.classList.remove('visible'); });
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => observer.observe(el));
+}
+
+/* ── Particle Canvas ── */
+(function() {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H;
+  const particles = [];
+  function resize() { W = canvas.width = canvas.offsetWidth; H = canvas.height = canvas.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  for (let i = 0; i < 55; i++) {
+    particles.push({ x:Math.random()*1920, y:Math.random()*1080, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3, r:Math.random()*1.2+.3, a:Math.random()*.5+.1 });
+  }
+  function draw() {
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,169,110,${p.a})`; ctx.fill();
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0; if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    });
+    for (let i=0;i<particles.length;i++) for (let j=i+1;j<particles.length;j++) {
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<140){
+        ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(200,169,110,${.06*(1-d/140)})`; ctx.lineWidth=.5; ctx.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── History pop (browser back/forward) ── */
+window.addEventListener('popstate', (e) => {
+  if (e.state && e.state.lang) {
+    currentLang = e.state.lang;
+    applyLang(currentLang);
+  }
+});
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+currentLang = detectLang();
+applyLang(currentLang);
+// Set initial history state
+history.replaceState({ lang: currentLang }, '', '/' + currentLang);
+</script>
+</body>
+</html>
