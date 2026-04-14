@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sản Phẩm Nano – PAVISE NANOTEC Việt Nam</title>
+  <meta name="description" content="Toàn bộ dòng sản phẩm phủ nano cao cấp của PAVISE NANOTEC: ceramic coating, nano bảo vệ ô tô, công nghiệp và xây dựng."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/css/style.css"/>
+  <script>
+    window.PAGE_LANG = 'vi';
+    window.PAGE_ID   = 'products';
+  </script>
+</head>
+<body>
+
+<header id="site-header" class="site-header"></header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-particles"></div>
+  <div class="container page-hero-content">
+    <nav class="breadcrumb" aria-label="Điều hướng">
+      <a href="index.html">Trang Chủ</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Sản Phẩm</span>
+    </nav>
+    <div class="section-label">Danh Mục</div>
+    <h1 class="section-title">Sản Phẩm Nano<br/><em>Cao Cấp</em></h1>
+    <p class="page-hero-sub">Giải pháp phủ nano toàn diện từ Hàn Quốc cho mọi nhu cầu bảo vệ bề mặt</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section">
+  <div class="container">
+
+    <!-- FILTER -->
+    <div id="product-filter" class="product-filter reveal">
+      <button class="filter-btn active" data-filter="all">Tất Cả</button>
+      <button class="filter-btn" data-filter="auto">Ô Tô</button>
+      <button class="filter-btn" data-filter="industrial">Công Nghiệp</button>
+      <button class="filter-btn" data-filter="construction">Xây Dựng</button>
+      <button class="filter-btn" data-filter="interior">Nội Thất</button>
+    </div>
+
+    <!-- GRID -->
+    <div id="all-products-grid" class="products-grid products-grid-wide"></div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="container cta-content">
+    <div class="section-label reveal">Tư Vấn Miễn Phí</div>
+    <h2 class="cta-title reveal">Không Chắc Sản Phẩm<br/><em>Nào Phù Hợp?</em></h2>
+    <p class="cta-sub reveal">Chuyên gia của chúng tôi sẵn sàng tư vấn giải pháp tối ưu cho nhu cầu của bạn.</p>
+    <div class="cta-actions reveal">
+      <a href="contact.html" class="btn btn-gold btn-lg">Liên Hệ Ngay</a>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer" class="site-footer"></footer>
+<button id="back-to-top" class="back-to-top" aria-label="Về đầu trang">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18,15 12,9 6,15"/></svg>
+</button>
+<div id="toast" class="toast"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/common.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    buildAllProducts(window.PAGE_LANG);
+    initProductFilter();
+  });
+</script>
+</body>
+</html>
